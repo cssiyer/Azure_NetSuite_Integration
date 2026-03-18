@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "dgSpecHash": "FX7s+rs2GVY=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\schittorsu001\\OneDrive - pwc\\Projects\\Procure_Analytics\\PA_NewCode\\NetSuiteSync\\pa_epic_integrations-develop\\PA.EDI.Log\\PA.EDI.Log.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\log4net\\3.0.3\\log4net.3.0.3.nupkg.sha512",
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\microsoft.netcore.platforms\\2.0.0\\microsoft.netcore.platforms.2.0.0.nupkg.sha512",
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\system.configuration.configurationmanager\\4.5.0\\system.configuration.configurationmanager.4.5.0.nupkg.sha512",
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\system.security.accesscontrol\\4.5.0\\system.security.accesscontrol.4.5.0.nupkg.sha512",
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\system.security.cryptography.protecteddata\\4.5.0\\system.security.cryptography.protecteddata.4.5.0.nupkg.sha512",
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\system.security.permissions\\4.5.0\\system.security.permissions.4.5.0.nupkg.sha512",
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\system.security.principal.windows\\4.5.0\\system.security.principal.windows.4.5.0.nupkg.sha512"
+  ],
+  "logs": []
+}

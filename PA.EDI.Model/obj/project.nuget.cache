@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "dgSpecHash": "cDkR22i+Bqc=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\schittorsu001\\OneDrive - pwc\\Projects\\Procure_Analytics\\PA_NewCode\\NetSuiteSync\\pa_epic_integrations-develop\\PA.EDI.Model\\PA.EDI.Model.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\azure.core\\1.43.0\\azure.core.1.43.0.nupkg.sha512",
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\azure.data.tables\\12.9.1\\azure.data.tables.12.9.1.nupkg.sha512",
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\6.0.0\\microsoft.bcl.asyncinterfaces.6.0.0.nupkg.sha512",
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\system.clientmodel\\1.0.0\\system.clientmodel.1.0.0.nupkg.sha512",
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\system.diagnostics.diagnosticsource\\6.0.1\\system.diagnostics.diagnosticsource.6.0.1.nupkg.sha512",
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\system.memory.data\\1.0.2\\system.memory.data.1.0.2.nupkg.sha512",
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\system.numerics.vectors\\4.5.0\\system.numerics.vectors.4.5.0.nupkg.sha512",
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\system.runtime.compilerservices.unsafe\\6.0.0\\system.runtime.compilerservices.unsafe.6.0.0.nupkg.sha512",
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\system.text.encodings.web\\6.0.0\\system.text.encodings.web.6.0.0.nupkg.sha512",
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\system.text.json\\6.0.9\\system.text.json.6.0.9.nupkg.sha512",
+    "C:\\Users\\schittorsu001\\.nuget\\packages\\system.threading.tasks.extensions\\4.5.4\\system.threading.tasks.extensions.4.5.4.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,144 @@
+trigger:
+  branches:
+    include:
+    - develop
+    - release*
+
+pool:
+  name: EpicProject-SelfHosted
+
+variables:
+  - group: NetSuiteIntegrationDev
+  - group: NetSuiteIntegrationUAT
+  - group: NetSuiteIntegrationProd
+
+stages:
+  - stage: Build
+    jobs:
+      - job: BuildJob
+        pool:
+          name: EpicProject-SelfHosted
+        steps:
+          - script: |
+              dotnet restore
+              dotnet build --configuration Release
+            displayName: 'Restore and Build'
+
+          - task: DotNetCoreCLI@2
+            displayName: 'Publish Project'
+            inputs:
+              command: publish
+              arguments: '--configuration Release --output publish_output'
+              projects: 'PA.NS.Intergration/*.csproj'
+              publishWebProjects: false
+              modifyOutputPath: false
+              zipAfterPublish: false
+
+          - task: ArchiveFiles@2
+            displayName: "Archive files"
+            inputs:
+              rootFolderOrFile: "$(System.DefaultWorkingDirectory)/publish_output"
+              includeRootFolder: false
+              archiveFile: "$(System.DefaultWorkingDirectory)/build$(Build.BuildId).zip"
+
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish Artifacts'
+            inputs:
+              PathtoPublish: '$(System.DefaultWorkingDirectory)/build$(Build.BuildId).zip'
+              artifactName: 'drop'
+
+  - stage: Dev_Deploy
+    condition: and(succeeded(), eq(variables['Build.SourceBranchName'], 'develop'))
+    dependsOn: Build
+    jobs:
+      - deployment: Dev_Deploy
+        pool:
+          name: EpicProject-SelfHosted
+        environment: 'Dev'
+        variables:
+          name: NetSuiteIntegrationDev
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: DownloadBuildArtifacts@1
+                  displayName: 'Download Artifacts'
+                  inputs:
+                    buildType: 'current'
+                    downloadType: 'single'
+                    artifactName: 'drop'
+                    itemPattern: '**/*.zip'
+                    downloadPath: '$(System.ArtifactsDirectory)'
+
+                - task: AzureFunctionApp@2
+                  displayName: 'Deploy to Azure Function'
+                  inputs:
+                    connectedServiceNameARM: 'azure-service-connection-pa-secret'
+                    appType: 'functionApp'
+                    appName: '$(functionAppName)'
+                    package: '$(System.ArtifactsDirectory)/**/*.zip'
+                    deploymentMethod: 'auto'
+  
+  - stage: UAT_Deploy
+    condition: and(succeeded(), eq(variables['Build.SourceBranchName'], 'release*'))
+    dependsOn: Build
+    jobs:
+      - deployment: UAT_Deploy
+        pool:
+          name: EpicProject-SelfHosted
+        environment: 'UAT'
+        variables:
+          name: NetSuiteIntegrationUAT
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: DownloadBuildArtifacts@1
+                  displayName: 'Download Artifacts'
+                  inputs:
+                    buildType: 'current'
+                    downloadType: 'single'
+                    artifactName: 'drop'
+                    itemPattern: '**/*.zip'
+                    downloadPath: '$(System.ArtifactsDirectory)'
+
+                - task: AzureFunctionApp@2
+                  displayName: 'Deploy to Azure Function'
+                  inputs:
+                    connectedServiceNameARM: 'azure-service-connection-pa-secret'
+                    appType: 'functionApp'
+                    appName: '$(functionAppName)'
+                    package: '$(System.ArtifactsDirectory)/**/*.zip'
+                    deploymentMethod: 'auto'
+
+  - stage: Prod_Deploy
+    condition: and(succeeded(), eq(variables['Build.SourceBranchName'], 'release*'))
+    dependsOn: UAT_Deploy
+    jobs:
+      - deployment: Prod_Deploy
+        pool:
+          name: EpicProject-SelfHosted
+        environment: 'Prod'
+        variables:
+          name: NetSuiteIntegrationProd
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: DownloadBuildArtifacts@1
+                  displayName: 'Download Artifacts'
+                  inputs:
+                    buildType: 'current'
+                    downloadType: 'single'
+                    artifactName: 'drop'
+                    itemPattern: '**/*.zip'
+                    downloadPath: '$(System.ArtifactsDirectory)'
+
+                - task: AzureFunctionApp@2
+                  displayName: 'Deploy to Azure Function'
+                  inputs:
+                    connectedServiceNameARM: 'azure-service-connection-pa-secret'
+                    appType: 'functionApp'
+                    appName: '$(functionAppName)'
+                    package: '$(System.ArtifactsDirectory)/**/*.zip'
+                    deploymentMethod: 'auto'
